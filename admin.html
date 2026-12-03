@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ffffff">
+  <title>OUTR. — Founder studio</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #000;
+      --paper: #fff;
+      --line: 1px solid var(--ink);
+      --page: min(1380px, calc(100% - 64px));
+    }
+
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #fff;
+      --paper: #000;
+    }
+
+    :root[data-theme="dark"] .wordmark img,
+    :root[data-theme="dark"] .inventory-thumb svg {
+      filter: invert(1);
+    }
+
+    :root[data-theme="dark"] img.inventory-thumb,
+    :root[data-theme="dark"] .preview {
+      filter: grayscale(1) contrast(1.1) invert(1);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased; }
+    button, input, select, textarea { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+
+    .announcement { min-height: 31px; display: grid; place-items: center; padding: 6px 16px; background: var(--ink); color: var(--paper); font-size: 9px; font-weight: 700; letter-spacing: .17em; text-transform: uppercase; }
+    .site-header { width: var(--page); min-height: 78px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px; border-bottom: var(--line); }
+    .wordmark { width: 82px; height: 66px; display: inline-flex; align-items: center; }
+    .wordmark img { width: 100%; height: 100%; display: block; object-fit: contain; }
+    .header-links { display: flex; align-items: center; gap: 23px; font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .theme-toggle { display: inline-flex; align-items: center; gap: 6px; padding: 8px 0; border: 0; background: transparent; cursor: pointer; color: var(--ink); font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .theme-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
+    .theme-icon { font-size: 16px; line-height: 1; }
+    .button { min-height: 43px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; border: var(--line); background: var(--ink); color: var(--paper); cursor: pointer; font-size: 9px; font-weight: 700; letter-spacing: .11em; text-transform: uppercase; }
+    .button:hover { background: var(--paper); color: var(--ink); }
+    .button--outline { background: var(--paper); color: var(--ink); }
+    .button--small { min-height: 34px; padding: 0 10px; font-size: 8px; }
+
+    main { width: var(--page); margin: auto; }
+    .intro { min-height: 205px; display: flex; align-items: center; justify-content: space-between; gap: 30px; padding: 36px 0; border-bottom: var(--line); }
+    .eyebrow { margin: 0 0 13px; font-size: 9px; font-weight: 700; letter-spacing: .19em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(45px, 8vw, 88px); font-weight: 950; letter-spacing: -.085em; line-height: .87; text-transform: uppercase; }
+    .intro-note { max-width: 290px; font-size: 11px; line-height: 1.7; }
+    .intro-note strong { display: block; margin-bottom: 5px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); border-bottom: var(--line); }
+    .stat { min-height: 93px; padding: 20px 24px; border-right: var(--line); }
+    .stat:first-child { padding-left: 0; }
+    .stat:last-child { border-right: 0; }
+    .stat-value { display: block; margin-bottom: 6px; font-size: 27px; font-weight: 900; letter-spacing: -.06em; }
+    .stat-label { font-size: 8px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+
+    .management-grid { display: grid; grid-template-columns: minmax(270px, .75fr) minmax(0, 1.65fr); gap: 40px; padding: 48px 0 65px; }
+    .panel-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; margin-bottom: 19px; }
+    .panel-heading h2, .orders-heading h2 { margin: 0; font-size: 25px; font-weight: 900; letter-spacing: -.07em; text-transform: uppercase; }
+    .panel-heading p { margin: 5px 0 0; font-size: 10px; line-height: 1.6; }
+    .product-form { display: grid; gap: 13px; padding: 20px; border: 2px solid var(--ink); }
+    .field { display: grid; gap: 6px; }
+    .field label { font-size: 8px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .field input, .field select, .field textarea { width: 100%; min-height: 40px; padding: 9px 10px; border: var(--line); border-radius: 0; background: var(--paper); color: var(--ink); font-size: 10px; }
+    .field textarea { min-height: 70px; resize: vertical; }
+    .field input[type="file"] { padding: 8px; }
+    .form-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .form-error { min-height: 14px; margin: 0; font-size: 9px; font-weight: 700; }
+    .form-note, .storage-note { margin: 0; font-size: 9px; line-height: 1.6; }
+    .preview { display: none; width: 100%; max-height: 190px; object-fit: contain; border: var(--line); filter: grayscale(1) contrast(1.1); }
+    .preview.is-visible { display: block; }
+
+    .inventory-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: var(--line); border-bottom: var(--line); }
+    .inventory-toolbar span { font-size: 9px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    .inventory-list { display: grid; }
+    .inventory-item { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 15px; padding: 13px 0; border-bottom: var(--line); }
+    .inventory-thumb { width: 72px; height: 85px; object-fit: cover; border: var(--line); filter: grayscale(1); }
+    .inventory-thumb svg { display: block; width: 72px; height: 85px; border: var(--line); }
+    .inventory-info h3 { margin: 0 0 6px; font-size: 11px; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+    .inventory-info p { margin: 0 0 5px; font-size: 9px; line-height: 1.45; }
+    .inventory-meta { font-size: 8px !important; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .inventory-actions { display: flex; flex-direction: column; gap: 7px; }
+    .inventory-empty { padding: 27px 0; border-bottom: var(--line); font-size: 11px; }
+
+    .orders-section { padding: 0 0 70px; }
+    .orders-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 15px; padding-bottom: 15px; border-bottom: 2px solid var(--ink); }
+    .orders-heading p { margin: 6px 0 0; font-size: 10px; }
+    .order-list { display: grid; }
+    .order-card { display: grid; grid-template-columns: minmax(0, 1fr) minmax(180px, .7fr) 140px; gap: 20px; padding: 17px 0; border-bottom: var(--line); }
+    .order-id { margin: 0 0 6px; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .order-detail { margin: 0 0 5px; font-size: 10px; line-height: 1.5; }
+    .order-items { font-size: 9px; line-height: 1.6; }
+    .order-total { font-size: 11px; font-weight: 700; }
+    .order-status { width: 100%; min-height: 36px; border: var(--line); border-radius: 0; background: var(--paper); font-size: 9px; }
+    .no-orders { padding: 25px 0; font-size: 11px; }
+    .toast { position: fixed; z-index: 5; right: 18px; bottom: 18px; display: none; max-width: calc(100% - 36px); padding: 13px 17px; border: var(--line); background: var(--ink); color: var(--paper); font-size: 9px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; }
+    .toast.is-visible { display: block; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 850px) {
+      :root { --page: calc(100% - 36px); }
+      .management-grid { grid-template-columns: 1fr; gap: 38px; }
+      .product-form { max-width: 600px; }
+      .intro { align-items: flex-start; flex-direction: column; justify-content: center; gap: 16px; }
+      .intro-note { max-width: 450px; }
+      .order-card { grid-template-columns: 1fr 1fr; }
+      .order-card > :last-child { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+    }
+    @media (max-width: 500px) {
+      :root { --page: calc(100% - 28px); }
+      .site-header { min-height: 66px; }
+      .wordmark { width: 70px; height: 56px; }
+      .header-links { gap: 10px; font-size: 8px; }
+      .header-links .button { min-height: 32px; padding: 0 8px; }
+      .theme-label { display: none; }
+      .stats { grid-template-columns: 1fr 1fr 1fr; }
+      .stat { min-height: 75px; padding: 15px 9px; }
+      .stat:first-child { padding-left: 0; }
+      .stat-value { font-size: 21px; }
+      .stat-label { font-size: 7px; letter-spacing: .08em; }
+      .inventory-item { grid-template-columns: 57px minmax(0, 1fr); gap: 10px; }
+      .inventory-thumb, .inventory-thumb svg { width: 57px; height: 70px; }
+      .inventory-actions { grid-column: 2; flex-direction: row; }
+      .order-card { grid-template-columns: 1fr; gap: 9px; }
+      .order-card > :last-child { grid-column: auto; grid-row: auto; }
+    }
+  </style>
+  <script src="theme.js"></script>
+</head>
+<body>
+  <div class="announcement">OUTR. / Founder studio</div>
+  <header class="site-header">
+    <a class="wordmark" href="index.html" aria-label="OUTR customer store"><img src="outr-logo.jpeg" alt="OUTR. logo"></a>
+    <nav class="header-links" aria-label="Founder navigation">
+      <a href="#inventory">Inventory</a>
+      <a href="#orders">Orders</a>
+      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-icon" aria-hidden="true">◐</span><span class="theme-label">Dark mode</span>
+      </button>
+      <a class="button button--small button--outline" href="index.html">Customer store ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro">
+      <div>
+        <p class="eyebrow">Founder console · Collection management</p>
+        <h1>Your line.<br> Your call.</h1>
+      </div>
+      <p class="intro-note"><strong>Welcome to the OUTR. studio.</strong>Add and update pieces here. Changes appear in the customer store when both pages are hosted on the same origin.</p>
+    </section>
+
+    <section class="stats" aria-label="Store overview">
+      <div class="stat"><span class="stat-value" id="stat-products">—</span><span class="stat-label">Live pieces</span></div>
+      <div class="stat"><span class="stat-value" id="stat-orders">—</span><span class="stat-label">Demo orders</span></div>
+      <div class="stat"><span class="stat-value" id="stat-pending">—</span><span class="stat-label">New orders</span></div>
+    </section>
+
+    <div class="management-grid">
+      <section aria-labelledby="product-form-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="product-form-title">Add a piece</h2>
+            <p>Upload an image and set your product details.</p>
+          </div>
+        </div>
+        <form class="product-form" id="product-form">
+          <div class="field">
+            <label for="product-name">Product name</label>
+            <input id="product-name" name="name" type="text" maxlength="60" placeholder="The Everyday Tee" required>
+          </div>
+          <div class="field">
+            <label for="product-category">Category</label>
+            <select id="product-category" name="category" required>
+              <option value="Tops">Tops</option>
+              <option value="Layers">Layers</option>
+              <option value="Bottoms">Bottoms</option>
+              <option value="Accessories">Accessories</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="product-price">Price (USD)</label>
+            <input id="product-price" name="price" type="number" min="0.01" max="99999" step="0.01" placeholder="48.00" required>
+          </div>
+          <div class="field">
+            <label for="product-tag">Small label (optional)</label>
+            <input id="product-tag" name="tag" type="text" maxlength="24" placeholder="New">
+          </div>
+          <div class="field">
+            <label for="product-description">Description (optional)</label>
+            <textarea id="product-description" name="description" maxlength="180" placeholder="A short note about the piece"></textarea>
+          </div>
+          <div class="field">
+            <label for="product-image">Product image</label>
+            <input id="product-image" name="image" type="file" accept="image/png,image/jpeg,image/webp,image/gif">
+          </div>
+          <img class="preview" id="product-preview" alt="Selected product image preview">
+          <p class="form-error" id="product-error" role="alert"></p>
+          <div class="form-actions">
+            <button class="button" type="submit" id="save-product">Publish piece ↗</button>
+            <button class="button button--outline" type="button" id="cancel-edit" hidden>Cancel edit</button>
+          </div>
+          <p class="form-note">Use a JPG, PNG, GIF or WebP up to 3 MB. Product images are shown in grayscale.</p>
+        </form>
+      </section>
+
+      <section id="inventory" aria-labelledby="inventory-title">
+        <div class="panel-heading">
+          <div>
+            <h2 id="inventory-title">Your collection</h2>
+            <p>Edit product details or remove pieces from the customer store.</p>
+          </div>
+        </div>
+        <div class="inventory-toolbar">
+          <span>Live inventory</span>
+          <span id="inventory-count">0 pieces</span>
+        </div>
+        <div class="inventory-list" id="inventory-list"></div>
+      </section>
+    </div>
+
+    <section class="orders-section" id="orders" aria-labelledby="orders-title">
+      <div class="orders-heading">
+        <div>
+          <h2 id="orders-title">Customer orders</h2>
+          <p>Demo orders placed from the customer store on this browser.</p>
+        </div>
+      </div>
+      <div class="order-list" id="order-list"></div>
+    </section>
+    <p class="storage-note">Prototype note: products and order records are stored in this browser only. Confirmation emails use the Resend API when deployed with its environment variables. This console has no sign-in or payment processor; secure order storage and authentication are still needed before public launch.</p>
+    <div style="height: 35px"></div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="catalog.js"></script>
+  <script>
+    const form = document.getElementById("product-form");
+    const imageInput = document.getElementById("product-image");
+    const preview = document.getElementById("product-preview");
+    const errorMessage = document.getElementById("product-error");
+    const inventory = document.getElementById("inventory-list");
+    const orderList = document.getElementById("order-list");
+    const toast = document.getElementById("toast");
+    const supportedTypes = ["image/png", "image/jpeg", "image/webp", "image/gif"];
+    let products = [];
+    let selectedImage = "";
+    let editingId = "";
+    let toastTimer;
+
+    function showToast(message) {
+      toast.textContent = message;
+      toast.classList.add("is-visible");
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 2600);
+    }
+
+    function refreshProducts() {
+      try {
+        products = OUTR.getProducts();
+      } catch (error) {
+        console.error("Could not load the OUTR. product catalog.", error);
+        errorMessage.textContent = "The catalog couldn't be loaded. Check this browser's saved data.";
+        return;
+      }
+      renderProducts();
+      renderOrders();
+    }
+
+    function renderProducts() {
+      document.getElementById("stat-products").textContent = String(products.length);
+      document.getElementById("inventory-count").textContent = products.length + (products.length === 1 ? " piece" : " pieces");
+      if (!products.length) {
+        inventory.innerHTML = '<p class="inventory-empty">No pieces in the collection yet. Add your first product.</p>';
+        return;
+      }
+      inventory.innerHTML = products.map((product) => {
+        const image = product.image
+          ? '<img class="inventory-thumb" src="' + OUTR.escapeHtml(product.image) + '" alt="">'
+          : '<div class="inventory-thumb">' + OUTR.productArtwork(product.art) + '</div>';
+        return '<article class="inventory-item">' + image +
+          '<div class="inventory-info"><h3>' + OUTR.escapeHtml(product.name) + '</h3>' +
+          '<p>' + OUTR.escapeHtml(product.description || "No description") + '</p>' +
+          '<p class="inventory-meta">' + OUTR.escapeHtml(product.category) + ' · ' + OUTR.formatPrice(product.price) +
+          (product.tag ? ' · ' + OUTR.escapeHtml(product.tag) : "") + '</p></div>' +
+          '<div class="inventory-actions"><button class="button button--small button--outline" type="button" data-edit="' + OUTR.escapeHtml(product.id) + '">Edit</button>' +
+          '<button class="button button--small" type="button" data-delete="' + OUTR.escapeHtml(product.id) + '">Remove</button></div></article>';
+      }).join("");
+    }
+
+    function renderOrders() {
+      let orders;
+      try {
+        orders = OUTR.getOrders();
+      } catch (error) {
+        console.error("Could not load OUTR. demo orders.", error);
+        orderList.textContent = "Orders couldn't be loaded from this browser.";
+        return;
+      }
+      document.getElementById("stat-orders").textContent = String(orders.length);
+      document.getElementById("stat-pending").textContent = String(orders.filter((order) => order.status === "New").length);
+      if (!orders.length) {
+        orderList.innerHTML = '<p class="no-orders">No orders yet. Customer orders placed in the demo storefront will show here.</p>';
+        return;
+      }
+      orderList.innerHTML = orders.map((order) => {
+        const itemSummary = order.items.map((item) => OUTR.escapeHtml(item.name) + " × " + item.quantity).join("<br>");
+        const created = new Date(order.createdAt);
+        const dateLabel = Number.isNaN(created.getTime()) ? "" : created.toLocaleString();
+        return '<article class="order-card"><div><p class="order-id">' + OUTR.escapeHtml(order.id) + ' · ' + OUTR.escapeHtml(dateLabel) + '</p>' +
+          '<p class="order-detail">' + OUTR.escapeHtml(order.customer.name) + '<br>' + OUTR.escapeHtml(order.customer.email) +
+          '<br>' + OUTR.escapeHtml(order.customer.address) + '</p></div>' +
+          '<div class="order-items">' + itemSummary + '<p class="order-total">' + OUTR.formatPrice(order.total) + '</p></div>' +
+          '<div><label class="sr-only" for="status-' + OUTR.escapeHtml(order.id) + '">Order status</label>' +
+          '<select class="order-status" id="status-' + OUTR.escapeHtml(order.id) + '" data-status="' + OUTR.escapeHtml(order.id) + '">' +
+          ["New", "Processing", "Shipped"].map((status) => '<option value="' + status + '"' + (order.status === status ? " selected" : "") + '>' + status + '</option>').join("") +
+          '</select></div></article>';
+      }).join("");
+    }
+
+    function resetForm() {
+      form.reset();
+      editingId = "";
+      selectedImage = "";
+      preview.removeAttribute("src");
+      preview.classList.remove("is-visible");
+      document.getElementById("product-form-title").textContent = "Add a piece";
+      document.getElementById("save-product").textContent = "Publish piece ↗";
+      document.getElementById("cancel-edit").hidden = true;
+      errorMessage.textContent = "";
+    }
+
+    imageInput.addEventListener("change", () => {
+      const file = imageInput.files && imageInput.files[0];
+      errorMessage.textContent = "";
+      if (!file) {
+        selectedImage = "";
+        return;
+      }
+      if (!supportedTypes.includes(file.type)) {
+        errorMessage.textContent = "Choose a JPG, PNG, GIF or WebP image.";
+        imageInput.value = "";
+        return;
+      }
+      if (file.size > 3 * 1024 * 1024) {
+        errorMessage.textContent = "Image must be 3 MB or smaller.";
+        imageInput.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.addEventListener("load", () => {
+        selectedImage = String(reader.result);
+        preview.src = selectedImage;
+        preview.classList.add("is-visible");
+      });
+      reader.addEventListener("error", () => {
+        errorMessage.textContent = "Couldn't read this image. Choose another file.";
+      });
+      reader.readAsDataURL(file);
+    });
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      errorMessage.textContent = "";
+      const data = new FormData(form);
+      const name = String(data.get("name")).trim();
+      const price = Number(data.get("price"));
+      const existing = products.find((product) => product.id === editingId);
+      if (!name || !Number.isFinite(price) || price <= 0 || price > 99999) {
+        errorMessage.textContent = "Enter a product name and a valid price.";
+        return;
+      }
+      if (!existing && !selectedImage) {
+        errorMessage.textContent = "Choose a product image before publishing.";
+        return;
+      }
+      const product = {
+        id: existing ? existing.id : "outr-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 8),
+        name,
+        category: String(data.get("category")),
+        price,
+        tag: String(data.get("tag")).trim(),
+        description: String(data.get("description")).trim(),
+        image: selectedImage || (existing && existing.image) || undefined,
+        art: existing && existing.art
+      };
+      const nextProducts = existing
+        ? products.map((item) => item.id === existing.id ? product : item)
+        : [...products, product];
+      try {
+        OUTR.saveProducts(nextProducts);
+      } catch (error) {
+        console.error("Could not save this OUTR. product.", error);
+        errorMessage.textContent = "Couldn't save the product. Try a smaller image or free up browser storage.";
+        return;
+      }
+      products = nextProducts;
+      resetForm();
+      renderProducts();
+      renderOrders();
+      showToast(existing ? "Product updated in the customer store." : "Piece published to the customer store.");
+    });
+
+    inventory.addEventListener("click", (event) => {
+      const editButton = event.target.closest("[data-edit]");
+      const deleteButton = event.target.closest("[data-delete]");
+      if (editButton) {
+        const product = products.find((item) => item.id === editButton.dataset.edit);
+        if (!product) return;
+        editingId = product.id;
+        form.elements.name.value = product.name;
+        form.elements.category.value = product.category;
+        form.elements.price.value = product.price;
+        form.elements.tag.value = product.tag || "";
+        form.elements.description.value = product.description || "";
+        selectedImage = product.image || "";
+        if (selectedImage) {
+          preview.src = selectedImage;
+          preview.classList.add("is-visible");
+        } else {
+          preview.removeAttribute("src");
+          preview.classList.remove("is-visible");
+        }
+        document.getElementById("product-form-title").textContent = "Edit a piece";
+        document.getElementById("save-product").textContent = "Save changes ↗";
+        document.getElementById("cancel-edit").hidden = false;
+        errorMessage.textContent = "";
+        document.getElementById("product-form-title").scrollIntoView({ behavior: "smooth", block: "center" });
+      } else if (deleteButton) {
+        const product = products.find((item) => item.id === deleteButton.dataset.delete);
+        if (!product || !window.confirm("Remove " + product.name + " from the customer store?")) return;
+        try {
+          products = products.filter((item) => item.id !== product.id);
+          OUTR.saveProducts(products);
+        } catch (error) {
+          console.error("Could not remove this OUTR. product.", error);
+          showToast("Couldn't remove the product.");
+          refreshProducts();
+          return;
+        }
+        if (editingId === product.id) resetForm();
+        renderProducts();
+        showToast("Piece removed from the customer store.");
+      }
+    });
+
+    document.getElementById("cancel-edit").addEventListener("click", resetForm);
+    orderList.addEventListener("change", (event) => {
+      const select = event.target.closest("[data-status]");
+      if (!select) return;
+      try {
+        const orders = OUTR.getOrders().map((order) =>
+          order.id === select.dataset.status ? { ...order, status: select.value } : order
+        );
+        OUTR.saveOrders(orders);
+        renderOrders();
+        document.getElementById("stat-pending").textContent = String(orders.filter((order) => order.status === "New").length);
+        showToast("Order status updated.");
+      } catch (error) {
+        console.error("Could not update the OUTR. order status.", error);
+        showToast("Couldn't update the order.");
+        renderOrders();
+      }
+    });
+
+    window.addEventListener("storage", (event) => {
+      if (event.key === "outr-catalog-v1" || event.key === "outr-orders-v1") refreshProducts();
+    });
+    window.addEventListener("outr:products-changed", refreshProducts);
+    window.addEventListener("outr:orders-changed", renderOrders);
+    const themeToggle = document.getElementById("theme-toggle");
+    function updateThemeToggle() {
+      const isDark = OUTRTheme.getTheme() === "dark";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+      themeToggle.querySelector(".theme-label").textContent = isDark ? "Light mode" : "Dark mode";
+    }
+    themeToggle.addEventListener("click", () => {
+      const saved = OUTRTheme.setTheme(OUTRTheme.getTheme() === "dark" ? "light" : "dark");
+      if (!saved) showToast("Theme changed, but the preference couldn't be saved.");
+    });
+    window.addEventListener("outr:theme-change", updateThemeToggle);
+    updateThemeToggle();
+    refreshProducts();
+  </script>
+</body>
+</html>
